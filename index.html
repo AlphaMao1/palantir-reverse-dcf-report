@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>177.64 美元，要求 Palantir 做到什么 · Palantir 反向 DCF 交互报告</title>
+<meta name="description" content="从 2026-09-18 收盘价 177.64 美元出发，沿收入、利润、现金流和折现往回推，看 Palantir 需要实现怎样的经营条件才能匹配当前价格。">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23faf7f0'/%3E%3Cpath d='M4 24 L12 14 L18 19 L28 6' stroke='%232251ff' stroke-width='2.4' fill='none'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" id="skip-to-report" href="#report-root">跳到正文</a>
+
+<!-- ============================== 封面 ============================== -->
+<header class="cover" id="cover">
+  <div class="cover-inner">
+    <div class="cover-text">
+      <p class="eyebrow">Palantir Technologies Inc. · NASDAQ: PLTR · 反向估值交互报告</p>
+      <h1>177.64 美元，<br>要求 Palantir 做到什么</h1>
+      <p class="cover-dek">买下一家公司，最终看的是它未来能留下多少现金。这份报告从现在的股价出发，往回推：Palantir需要怎样增长、赚到多少利润，才能支撑这个价格？</p>
+
+      <div class="cover-answer">
+        <button type="button" class="headline-btn" id="headline-growth" aria-expanded="false" aria-describedby="headline-hint">
+          <span class="headline-num">约 70%</span>
+          <span class="headline-txt">前三年的收入增长要求 · base 情景</span>
+        </button>
+        <p class="headline-hint" id="headline-hint">指 2027–2029 年的收入增速；随后逐年收敛，2036 年回落到 3%。<span class="linklike">看精确口径区间</span></p>
+      </div>
+
+      <dl class="cover-anchors">
+        <div><dt>估值日收盘价</dt><dd>177.64 美元</dd><span>2026-09-18 · Class A</span></div>
+        <div><dt>需要撑起的经营价值</dt><dd>约 4,497 亿美元</dd><span>精确值 449,661.9 百万美元</span></div>
+        <div><dt>接下来要理解</dt><dd>增长、利润与时间</dd><span>它们怎样共同支撑价格</span></div>
+      </dl>
+
+      <p class="cover-note">先看懂计算的来龙去脉，再亲手比较不同经营条件。</p>
+      <p><a class="start-btn" href="#price">开始推演<span aria-hidden="true"> ↓</span></a></p>
+    </div>
+    <div class="cover-art" aria-hidden="true">
+      <img src="assets/cover-layer-engraving.png" alt="" width="1536" height="1024" loading="eager">
+    </div>
+  </div>
+</header>
+
+<!-- ============================== 目录 ============================== -->
+<nav class="chapter-nav" id="chapter-nav" aria-label="报告目录">
+  <ol id="chapter-nav-list"></ol>
+  <button type="button" class="nav-reset" id="global-reset">恢复初始状态</button>
+</nav>
+
+<div class="layout">
+<main id="report-root" tabindex="-1">
+
+<!-- ============================== 1 价格起点 ============================== -->
+<section class="chapter" id="price" data-win="price" aria-labelledby="price-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">01</span> 价格起点</p>
+    <h2 id="price-h2">从价格出发，先理解我们在算什么</h2>
+    <p class="chapter-dek">177.64 美元是一股的价格。要问"公司需要做到什么"，先把它换成公司整体需要撑起的经营价值。</p>
+  </div>
+
+  <div class="reading-intro">
+    <p class="reading-kicker">先理解我们在做什么</p>
+    <h3>未来的钱，为什么能解释今天的价格？</h3>
+    <p>一家公司未来卖出产品、支付经营成本和税，还要投入资金维持增长。留下的现金，是估值的基础。收入和利润是中间环节，不能直接把它们当作股东可以拿走的钱。</p>
+    <p>同样一笔钱，今天拿到可以立即使用，几年后拿到则需要等待、承担风险。我们用一个回报率，把未来的钱折算成今天的价值。这一步叫<strong>折现</strong>；把未来各年的现金流这样加起来，就是<strong>现金流折现估值（DCF）</strong>。</p>
+    <div class="reading-directions">
+      <div><span>通常怎么做</span><strong>先设想未来经营 → 算今天值多少</strong></div>
+      <div><span>这次反过来</span><strong>已知今天的价格 → 找需要怎样经营</strong></div>
+    </div>
+    <p>这就是<strong>反向DCF</strong>。价格已经知道了，我们先设定利润率、税和增长持续时间等条件，再寻找能支撑这个价格的收入增长。稍后你会看到，同一价格也可以对应不同的条件组合。</p>
+    <h3>第一步，把一股的价格换成公司的经营价值</h3>
+    <p>股价乘以股数，得到全部股东权益的价值。其中一部分来自账上已有的多余现金，可以先扣除；同时计入其他相关权益，余下的才是需要未来经营现金流支撑的部分。下图就是这一步换算。</p>
+  </div>
+
+
+
+  <figure class="figure" id="figure-price-bridge">
+    <figcaption>
+      <span class="fig-title">从市值到需要经营现金流支撑的价值</span>
+      <span class="fig-sub" id="price-fig-sub">单位：百万美元 · 估值日 2026-09-18</span>
+    </figcaption>
+    <div class="chart-host" id="chart-price-bridge"></div>
+  </figure>
+
+  <div class="readout" id="price-ev" aria-live="off"></div>
+
+  <p class="after-fig" id="price-explain">至此，我们把每股价格换成了公司整体的经营价值。下一步就问：公司未来要留下多少现金，才能支撑它？</p>
+
+
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="price-detail-btn" aria-expanded="false" aria-controls="price-detail">看看怎么算</button>
+    <div class="expand-panel" id="price-detail" hidden>
+  <div class="control" id="price-scope" data-mode="scope">
+    <p class="control-q">股份口径：<span class="control-q-val" id="price-scope-label">全稀释</span></p>
+    <div class="seg" role="group" aria-label="股份口径">
+      <button type="button" data-val="diluted" aria-pressed="true">全稀释（含既有奖励）</button>
+      <button type="button" data-val="basic" aria-pressed="false">仅实际在外股份</button>
+    </div>
+    <p class="control-note">这里比较股份计价口径对这座价值桥的影响；后文仍采用含既有奖励的主口径。</p>
+  </div>
+      <h3>股份构成</h3>
+      <div class="table-scroll" data-table="price-shares"></div>
+      <h3>这座桥的每一步</h3>
+      <div class="table-scroll" data-table="price-bridge"></div>
+      <h3>当前价格隐含的倍数</h3>
+      <div class="table-scroll" data-table="price-multiples"></div>
+      <h3>口径说明</h3>
+      <ul class="detail-list">
+        <li><b>Class B / Class F 没有独立公开报价。</b>用 Class A 价格乘三类合计股份是研究口径，不是三个分别的市场市值；三类每股同权分红与剩余索取，差异只在投票权。</li>
+        <li><b>受限现金 33.3 百万美元不加回。</b>它已质押作信用证与银行担保，不可自由动用。</li>
+        <li><b>经营租赁不作为债务加入索取权。</b>租赁付款已在经营费用内，同时计入会重复计价；5 亿美元循环额度未提取，不构成现存索取权。</li>
+        <li><b>少数股东权益按账面值</b>加入索取权，因为它占企业价值不到 0.03%，不改变主要结论。</li>
+      </ul>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="price">公司 10-Q（2026-06-30）股份与资产负债表、估值日收盘价</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 2 增长路径 ============================== -->
+<section class="chapter" id="path" data-win="path" aria-labelledby="path-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">02</span> 增长路径</p>
+    <h2 id="path-h2">约70%的增长要求，是怎样反推出来的</h2>
+    <p class="chapter-dek">先给增长设定一条路径，再把它换算成价值。对照下面两组已有结果，就能看见反向计算在找什么。</p>
+  </div>
+
+  <div class="reading-note">
+    <p>下面两条路径采用相同的利润率、税率、资本成本和十年预测期。前三年保持各自的增长速度，之后逐年放缓。<strong>高增期的增速不同，后面各年的收入和现金流也随之改变。</strong></p>
+    <div id="path-reading-comparison" class="reading-comparison"></div>
+    <p>右侧路径算出的每股价值与当前价格相符，因此成为本报告的匹配路径。约70%说的是2027–2029年的收入增长；后面各年仍要按图中的路径继续经营。</p>
+    <p>模型逐年列出2027–2036年的经营表现，这十年叫<strong>显式预测期</strong>。十年之后，公司继续经营所产生的价值会另外计入，我们将在现金流一章展开。</p>
+  </div>
+  <div class="control" id="path-year-ctl" data-mode="year">
+    <p class="control-q"><label for="path-year">选择年份</label>：<span class="control-q-val" id="path-year-label">2027E</span></p>
+    <div class="sel-row">
+      <select id="path-year" class="sel"></select>
+      <div class="seg seg-mini" id="path-year-step" role="group" aria-label="逐年前进或后退">
+        <button type="button" data-dir="-1">上一年</button>
+        <button type="button" data-dir="1">下一年</button>
+      </div>
+    </div>
+    <p class="control-note">上下两幅图共用同一年度：上面是收入规模，下面是当年的收入增速。</p>
+  </div>
+
+  <p class="after-fig" id="path-year-story"></p>
+  <figure class="figure" id="figure-path-revenue">
+    <figcaption>
+      <span class="fig-title">收入：从 2026 年指引基数起步，十年后在什么量级</span>
+      <span class="fig-sub" id="path-fig-sub">单位：百万美元 · 主路径（value-driver base 情景）</span>
+    </figcaption>
+    <div class="chart-host" id="chart-path-revenue"></div>
+  </figure>
+
+  <figure class="figure" id="figure-path-growth">
+    <figcaption>
+      <span class="fig-title">增速：三年高增，之后每年下降约 9.7 个百分点</span>
+      <span class="fig-sub">单位：% · 同一路径同一年度</span>
+    </figcaption>
+    <div class="chart-host" id="chart-path-growth"></div>
+  </figure>
+
+
+
+  <p class="after-fig" id="path-after">这条路把 2027–2029 年设为高增期，2030 年起每年降约 9.7 个百分点，2036 年落到 3%——与终值假设的长期增长相同，因此显式期和终值之间不出现增速台阶。第十年收入 263,487.3 百万美元，十年复合增速约 41.6%。</p>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="path-detail-btn" aria-expanded="false" aria-controls="path-detail">看看怎么算</button>
+    <div class="expand-panel" id="path-detail" hidden>
+      <h3>所选年份的完整读数</h3>
+  <div class="readout" id="path-readout" aria-live="off"></div>
+      <h3>与基准经营路径对照</h3>
+      <div class="control" id="path-scenario-ctl">
+        <p class="control-q">对照开关：<span class="control-q-val" id="path-compare-label">关闭</span></p>
+        <div class="seg" id="path-scenario" role="group" aria-label="是否与基准经营路径对照">
+          <button type="button" data-val="off" aria-pressed="true">只看主路径</button>
+          <button type="button" data-val="base" aria-pressed="false">叠上基准经营路径</button>
+        </div>
+        <p class="control-note">基准路径是研究设定的一条收敛路径：高增期增速降到 45%（仍远高于同业）、利润率从 48% 线性降到 45%、其余条件相同。它对应的每股回代值是 69.72 美元，只有当前价格的四成不到。</p>
+      </div>
+      <div class="table-scroll" data-table="path-compare"></div>
+      <div class="table-scroll" data-table="path-annual"></div>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="path">模型逐年现金流表与回代结果</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 3 增长与利润 ============================== -->
+<section class="chapter" id="margin" data-win="margin" aria-labelledby="margin-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">03</span> 增长与利润</p>
+    <h2 id="margin-h2">利润率越低，需要的增长越高</h2>
+    <p class="chapter-dek">经营利润率表示每一份收入扣除经营成本后还能留下多少利润。这里采用包含股票薪酬等费用的会计口径（GAAP）。如果十年后留下的利润更少，需要多大的收入规模来补足？</p>
+  </div>
+
+  <div class="control" id="margin-level-ctl" data-mode="level">
+    <p class="control-q">终点 GAAP 经营利润率：<span class="control-q-val" id="margin-level-label">45%</span></p>
+    <div class="seg" id="margin-level" role="group" aria-label="终点 GAAP 经营利润率档位"></div>
+    <p class="control-note">选择一个终点利润率，比较所需增长和最终收入规模。</p>
+  </div>
+
+  <figure class="figure" id="figure-margin-frontier">
+    <figcaption>
+      <span class="fig-title">同一价格，对应不同的增长与利润组合</span>
+      <span class="fig-sub" id="margin-fig-sub">横轴：2036 年 GAAP 经营利润率 · 纵轴：2027–2029 收入增速 · 单位：%</span>
+    </figcaption>
+    <div class="chart-host" id="chart-margin-frontier"></div>
+  </figure>
+
+  <figure class="figure" id="figure-margin-scale">
+    <figcaption>
+      <span class="fig-title">这些增长要求最后把收入推到多高</span>
+      <span class="fig-sub">2036E 收入 · 单位：百万美元 · 与 Microsoft FY2026 收入同一基准尺度</span>
+    </figcaption>
+    <div class="chart-host" id="chart-margin-scale"></div>
+  </figure>
+
+  <div class="readout" id="margin-readout" aria-live="off"></div>
+
+  <p class="after-fig" id="margin-after">终点利润率降低，匹配价格所需的前期增长提高：从 60% 利润率对应的 63.99% 增速，到 30% 利润率对应的 80.45%。原因是每单位收入能留下的税后利润变少了，就需要更大的收入规模来撑起同一笔价值。</p>
+
+  <div class="counter" id="margin-counter">
+    <p><b>反方向同样成立：</b>把终点利润率提到 60%，前期增长要求降到 63.99%，但 2036E 收入仍有 201,885 百万美元——约等于 Microsoft FY2026 的六成。这个价格不靠"利润率更高"就能轻松化解。</p>
+  </div>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="margin-detail-btn" aria-expanded="false" aria-controls="margin-detail">看看怎么算</button>
+    <div class="expand-panel" id="margin-detail" hidden>
+      <h3>反向：给定前期增长，需要什么利润率</h3>
+      <p>这一层改用"全程恒定利润率"模型：十年用同一个 GAAP 经营利润率，不再有 48%→45% 的下移。两条曲线不是同一张图的轴交换。</p>
+      <div class="control" id="margin-direction-ctl">
+        <p class="control-q">比较方向：<span class="control-q-val" id="margin-direction-label">给定终点利润率，求增长要求</span></p>
+        <div class="seg" id="margin-direction" role="group" aria-label="比较方向">
+          <button type="button" data-val="growthMargin" aria-pressed="true">给定利润率，求增长</button>
+          <button type="button" data-val="marginGrowth" aria-pressed="false">给定增长，求利润率</button>
+        </div>
+      </div>
+      <div class="control" id="margin-growth-level-ctl" hidden>
+        <p class="control-q"><label for="margin-growth-level-sel">2027–2029 收入增速</label>：<span class="control-q-val" id="margin-growth-level-label">45%</span></p>
+        <div class="seg" id="margin-growth-level" role="group" aria-label="2027–2029 收入增速档位"></div>
+      </div>
+      <div class="readout" id="margin-grow-readout" aria-live="off"></div>
+      <div class="table-scroll" data-table="margin-growth-table"></div>
+      <h3>这一章固定的条件</h3>
+      <div class="table-scroll" data-table="margin-assumptions"></div>
+      <h3>七个档位的完整记录</h3>
+      <div class="table-scroll" data-table="margin-table"></div>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="margin">模型增长×利润率扫描记录</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 4 增长与时间 ============================== -->
+<section class="chapter" id="time" data-win="time" aria-labelledby="time-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">04</span> 增长与时间</p>
+    <h2 id="time-h2">增长慢一些，需要经营更久</h2>
+    <p class="chapter-dek">如果前期增长较慢，怎样积累到足够的价值？模型尝试延长预测期，让收入和现金流有更多时间增长，同时把增速放缓的过程拉长。</p>
+  </div>
+
+  <div class="control" id="time-case-ctl" data-mode="case">
+    <p class="control-q">增长—预测期组合：<span class="control-q-val" id="time-case-label">45% · 17 年</span></p>
+    <div class="seg" id="time-case" role="group" aria-label="已有增长与预测期组合"></div>
+    <p class="control-note">选择一组前期增长与预测期，看它能支撑的经营价值。</p>
+  </div>
+
+  <figure class="figure" id="figure-time-horizon">
+    <figcaption>
+      <span class="fig-title">预测期尺：这条路径把显式期拉到哪一年</span>
+      <span class="fig-sub" id="time-fig-sub">单位：年 · 实心主路径为默认条件</span>
+    </figcaption>
+    <div class="chart-host" id="chart-time-horizon"></div>
+  </figure>
+
+  <figure class="figure" id="figure-time-paths">
+    <figcaption>
+      <span class="fig-title">两条路径的逐年收入与现金流</span>
+      <span class="fig-sub">上：收入 · 下：现金流现值 · 单位：百万美元</span>
+    </figcaption>
+    <div class="chart-host" id="chart-time-paths"></div>
+  </figure>
+
+  <div class="readout" id="time-readout" aria-live="off"></div>
+
+  <p class="after-fig" id="time-after">高增期增速降到 45%，要把这些条件维持 17 年才接近当前价格。17 年不是精确解——它是最接近的整数年，回代每股 174.25 美元，仍比价格低 1.9%。</p>
+
+  <div class="counter" id="time-counter">
+    <p><b>"更久"在模型里只指显式预测期更长。</b>本模型没有逐年建模超额回报的消退，因此这 17 年不能读成竞争优势或护城河的寿命，只能读成"这些条件需要成立多久"。</p>
+  </div>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="time-detail-btn" aria-expanded="false" aria-controls="time-detail">看看怎么算</button>
+    <div class="expand-panel" id="time-detail" hidden>
+      <h3>为什么拉长时间能积累更多价值</h3>
+      <p>主路径的终值现值占经营价值 55.9%；17 年路径把这个比例降到 39.2%，因为同样的增长被更早、更多地计入显式期，折现损失更小。</p>
+      <h3>已有的增长—预测期组合</h3>
+      <div class="table-scroll" data-table="time-table"></div>
+      <h3>17 年路径的完整年度表</h3>
+      <div class="table-scroll" data-table="time-annual"></div>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="time">模型条件化预测期求解与回代结果</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 5 现金流 ============================== -->
+<section class="chapter" id="cashflow" data-win="cashflow" aria-labelledby="cashflow-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">05</span> 现金流</p>
+    <h2 id="cashflow-h2">一年的收入，怎样变成今天的价值</h2>
+    <p class="chapter-dek">前面我们一直在比较增长要求，现在打开计算过程。选取匹配路径中的一年：先看公司赚了多少，再看扣除必要支出后留下多少现金。</p>
+  </div>
+
+  <div class="reading-note">
+    <p><strong>利润还需要经过两步。</strong>一是交税；二是为继续经营和增长投入资金，例如设备投入，以及收入增加时占用的应收款等周转资金。扣除这些，再得到企业自由现金流（FCFF）。</p>
+    <p>下图蓝色是收入、利润等阶段结果，陶土色是扣减项。最后一个数，是把当年的现金流折算成今天的价值。</p>
+  </div>
+  <div class="control" id="cashflow-year-ctl" data-mode="year">
+    <p class="control-q"><label for="cashflow-year">选择年份</label>：<span class="control-q-val" id="cashflow-year-label">2027E</span></p>
+    <div class="sel-row">
+      <select id="cashflow-year" class="sel"></select>
+      <div class="seg seg-mini" id="cashflow-year-step" role="group" aria-label="逐年前进或后退">
+        <button type="button" data-dir="-1">上一年</button>
+        <button type="button" data-dir="1">下一年</button>
+      </div>
+    </div>
+    <p class="control-note">切年份时，桥、逐年表和现值同时换到同一年。</p>
+  </div>
+
+  <figure class="figure" id="figure-cashflow-bridge">
+    <figcaption>
+      <span class="fig-title">这一年：收入怎样一步步变成可折现的现金流</span>
+      <span class="fig-sub" id="cashflow-fig-sub">单位：百万美元 · 主路径</span>
+    </figcaption>
+    <div class="chart-host" id="chart-cashflow-bridge"></div>
+  </figure>
+
+  <div class="reading-note">
+    <h3>看完一年，再把整条经营路径加起来</h3>
+    <p>模型把预测期内每年的现金流分别折算、相加。公司在预测期结束后还会继续经营，那部分称为<strong>终值</strong>，也要折算到今天。下面两段合起来，就是整条路径的经营价值。</p>
+  </div>
+  <figure class="figure" id="figure-value-composition">
+    <figcaption>
+      <span class="fig-title">整条路径的价值构成</span>
+      <span class="fig-sub">单位：百万美元 · 显式期现值与预测期之后的经营价值</span>
+    </figcaption>
+    <div class="chart-host" id="chart-value-composition"></div>
+  </figure>
+
+
+
+  <p class="after-fig" id="cashflow-after">这两个扣减都很小：现金税只拿走 23%，再投资只拿走税后利润的不到 1%（净资本开支按收入的 0.6% 计、折旧按 0.45% 计，经营营运资金按收入的 1.75% 计）。这就是为什么"增长"而不是"资本效率"成了这条估值的主要约束——每一美元收入留下的现金流非常多，收入规模本身就是答案。</p>
+
+  <div class="counter" id="cashflow-counter">
+    <p><b>预测期之后的经营价值占了 55.9%。</b>这意味着结论对终值处理敏感：换一种终值口径，同一价格对应的等值增速在 66.10%–70.80% 之间移动。</p>
+  </div>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="cashflow-detail-btn" aria-expanded="false" aria-controls="cashflow-detail">看看怎么算</button>
+    <div class="expand-panel" id="cashflow-detail" hidden>
+      <h3>所选年份的完整读数</h3>
+  <div class="readout" id="cashflow-readout" aria-live="off"></div>
+      <h3>计算链的每一步</h3>
+      <ol class="chain-list" id="cashflow-chain"></ol>
+      <h3>主路径逐年明细</h3>
+      <div class="table-scroll" data-table="cashflow-annual"></div>
+      <h3>预测期之后的经营价值怎么来</h3>
+      <div class="table-scroll" data-table="terminal-main"></div>
+      <h3>三种终值处理并列</h3>
+      <p>保持其他假设相同，分别采用不同终值处理来反推增长。由此得到66.10%–70.80%的口径区间，各路径的收入规模也会随增长要求改变。</p>
+      <div class="table-scroll" data-table="terminal-scope"></div>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="cashflow">模型逐年现金流、折现与终值记录</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 6 资本成本 ============================== -->
+<section class="chapter" id="cost" data-win="cost" aria-labelledby="cost-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">06</span> 资本成本</p>
+    <h2 id="cost-h2">要求的回报越高，公司就要增长更快</h2>
+    <p class="chapter-dek">资本成本是投资者要求的整体回报率，也是模型把未来现金流折回今天的比率。</p>
+  </div>
+
+  <div class="control" id="cost-level-ctl" data-mode="level">
+    <p class="control-q" id="cost-question">保持价格，资本成本取：<span class="control-q-val" id="cost-level-label">11.86%</span></p>
+    <div class="seg" id="cost-level" role="group" aria-label="资本成本档位"></div>
+    <p class="control-note" id="cost-mode-note">这时问的是：要撑起同一笔价值，未来现金流需要多快。目标经营价值不变。</p>
+  </div>
+
+  <figure class="figure" id="figure-cost-curve">
+    <figcaption>
+      <span class="fig-title" id="cost-fig-title">资本成本越高，要求的前期增长越快</span>
+      <span class="fig-sub" id="cost-fig-sub">横轴：资本成本 · 纵轴：2027–2029 等值增速 · 单位：%</span>
+    </figcaption>
+    <div class="chart-host" id="chart-cost-curve"></div>
+  </figure>
+
+  <div class="readout" id="cost-readout" aria-live="off"></div>
+
+  <p class="after-fig" id="cost-after">资本成本从 11.86% 降到 9%，等值增速从 70.80% 降到 58.09%。折现率确实在改变要求，但没有改变要求的性质：即便按 9% 这样的低位折现率，前三年仍需要接近六成的增长。</p>
+
+  <div class="counter" id="cost-counter">
+    <p><b>换成"保持经营路径"再看：</b>基准路径的经营价值只有 171,112.3 百万美元，目标经营价值是 449,661.9。资本成本在两档之间移动带来的价值变化是 ±25% 量级，长期增长率一档只带来约 3%——没有任何单一参数的合理调整能弥合这个缺口。</p>
+  </div>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="cost-detail-btn" aria-expanded="false" aria-controls="cost-detail">看看怎么算</button>
+    <div class="expand-panel" id="cost-detail" hidden>
+      <h3>换一种问法</h3>
+      <div class="control" id="cost-mode-ctl">
+        <p class="control-q">当前问法：<span class="control-q-val" id="cost-mode-label">保持价格，看需要什么经营条件</span></p>
+        <div class="seg" id="cost-mode" role="group" aria-label="比较问法">
+          <button type="button" data-val="fixedPrice" aria-pressed="true">保持价格</button>
+          <button type="button" data-val="fixedPath" aria-pressed="false">保持经营路径</button>
+        </div>
+        <p class="control-note">保持经营路径时，观察的是价值变化；保持价格时，观察的是增长要求。</p>
+      </div>
+      <div class="readout" id="cost-fixed" aria-live="off"></div>
+      <h3>换一个变量</h3>
+      <div class="control" id="cost-variable-ctl">
+        <p class="control-q">变量：<span class="control-q-val" id="cost-variable-label">资本成本</span></p>
+        <div class="seg" id="cost-variable" role="group" aria-label="选择要比较的变量"></div>
+        <p class="control-note" id="cost-variable-note"></p>
+      </div>
+      <div class="readout" id="cost-method" aria-live="off"></div>
+      <h3>固定条件下的完整敏感性</h3>
+      <div class="table-scroll" data-table="cost-sensitivity"></div>
+      <h3>改一个输入，看什么地方跟着变</h3>
+      <div class="table-scroll" data-table="cost-experiments"></div>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="cost">模型等值路径扫描与固定路径敏感性记录</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 7 股份分配 ============================== -->
+<section class="chapter" id="ownership" data-win="ownership" aria-labelledby="ownership-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">07</span> 股份分配</p>
+    <h2 id="ownership-h2">公司留下的钱，还要分到每一股</h2>
+    <p class="chapter-dek">公司可以用股票支付员工报酬，这叫股票薪酬（SBC）。它节省当期现金，但未来股份增加，同一笔价值就要分成更多份。下面把现金流和股数放在一起，看最后每股得到多少。</p>
+  </div>
+
+  <div class="control" id="sbc-scope-ctl" data-mode="scope">
+    <p class="control-q">股票薪酬处理：<span class="control-q-val" id="sbc-scope-label">口径 A · 计为成本</span></p>
+    <div class="seg" id="sbc-scope" role="group" aria-label="股票薪酬处理口径">
+      <button type="button" data-val="A" aria-pressed="true">口径 A：计为成本</button>
+      <button type="button" data-val="B" aria-pressed="false">口径 B：加回并计稀释</button>
+    </div>
+    <p class="control-note">比较两种处理方式，观察现金流增加与新增股份的共同影响。</p>
+  </div>
+
+  <figure class="figure" id="figure-sbc-flow">
+    <figcaption>
+      <span class="fig-title">从企业现金流到每股的两条输入链</span>
+      <span class="fig-sub" id="sbc-fig-sub">同一经营路径 · 上：现金流处理 · 下：股份分配</span>
+    </figcaption>
+    <div class="chart-host" id="chart-sbc-flow"></div>
+  </figure>
+
+  <div class="readout" id="sbc-readout" aria-live="off"></div>
+
+  <p class="after-fig" id="sbc-after">加回股票薪酬让经营价值从 449,661.9 升到 584,852.2 百万美元，但同一经营路径十年累计按估值日价格折算出 1,004.9 百万新股，股数涨得比现金流快，每股反而从 177.64 降到 165.56 美元。</p>
+
+  <div class="counter" id="sbc-counter">
+    <p><b>差异不大，但不是零。</b>两种口径的等值增速差 2.80 个百分点（70.80% 对 73.60%），不改变主要结论。真正被排除的是另一种做法：用公司调整后利润（已剔除股票薪酬）做估值，却不对股数做任何调整。</p>
+  </div>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="sbc-detail-btn" aria-expanded="false" aria-controls="sbc-detail">看看怎么算</button>
+    <div class="expand-panel" id="sbc-detail" hidden>
+      <h3>换一种问法</h3>
+      <div class="control" id="sbc-mode-ctl">
+        <p class="control-q">当前问法：<span class="control-q-val" id="sbc-mode-label">同一经营路径，比较每股价值</span></p>
+        <div class="seg" id="sbc-mode" role="group" aria-label="比较问法">
+          <button type="button" data-val="samePath" aria-pressed="true">同一经营路径</button>
+          <button type="button" data-val="samePrice" aria-pressed="false">恢复到同一价格</button>
+        </div>
+        <p class="control-note">把价格固定后，比较两种股票薪酬处理各需要多快的增长。</p>
+      </div>
+      <div class="readout" id="sbc-cashflow" aria-live="off"></div>
+      <h3>两种口径的定义</h3>
+      <ul class="detail-list">
+        <li><b>口径 A（主口径）：</b>股票薪酬作为经济成本计入 GAAP 经营利润；既有股份奖励按估值日价格用库存股法计入稀释股数。</li>
+        <li><b>口径 B（替代口径）：</b>把股票薪酬加回经营现金流，同时把每年的股票薪酬按估值日价格折算成新增股份。</li>
+      </ul>
+      <h3>两口径对齐读数</h3>
+      <div class="table-scroll" data-table="sbc-table"></div>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="sbc">模型两种口径的现金流、股数与等值增速记录</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 8 经营证据 ============================== -->
+<section class="chapter" id="evidence" data-win="evidence" aria-labelledby="evidence-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">08</span> 经营证据</p>
+    <h2 id="evidence-h2">这些经营要求，现实中靠什么支撑</h2>
+    <p class="chapter-dek">算出来的规模要放回公司已经披露的数据里看。每条证据都说明它影响哪个条件。</p>
+  </div>
+
+  <div class="control" id="evidence-theme-ctl" data-mode="theme">
+    <p class="control-q">看哪一类证据：<span class="control-q-val" id="evidence-theme-label">增长来源</span></p>
+    <div class="seg" id="evidence-theme" role="group" aria-label="证据主题">
+      <button type="button" data-val="growth" aria-pressed="true">增长</button>
+      <button type="button" data-val="contract" aria-pressed="false">合同兑现</button>
+      <button type="button" data-val="margin" aria-pressed="false">利润保持</button>
+      <button type="button" data-val="ownership" aria-pressed="false">股份分配</button>
+    </div>
+    <p class="control-note">四个主题的内容都在下面依次列出；选择主题只是定位到它、并显示它关联的模型条件。</p>
+  </div>
+
+  <div class="readout" id="evidence-readout" aria-live="off"></div>
+
+  <div id="chart-evidence-map" class="evidence-groups"></div>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="evidence-detail-btn" aria-expanded="false" aria-controls="evidence-detail">看看怎么算</button>
+    <div class="expand-panel" id="evidence-detail" hidden>
+      <h3>历史经营与现金流起点</h3>
+      <div class="table-scroll" data-table="ev-history"></div>
+      <h3>FY2026E 的推导步骤</h3>
+      <div class="table-scroll" data-table="ev-derived"></div>
+      <h3>2026Q2 合同指标</h3>
+      <div class="table-scroll" data-table="ev-contract"></div>
+      <p class="src-line">来源：<button type="button" class="src-btn" data-src="evidence">公司 10-K、10-Q、业绩新闻稿与同业规模对照</button></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 9 方法与来源 ============================== -->
+<section class="chapter" id="method" data-win="method" aria-labelledby="method-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">09</span> 方法与来源</p>
+    <h2 id="method-h2">把计算逻辑连起来看</h2>
+    <p class="chapter-dek">从增长假设到每股价值，各个步骤怎样连接；需要核对时，可以继续查看计算口径与来源。</p>
+  </div>
+
+  <figure class="figure" id="figure-method-chain">
+    <figcaption>
+      <span class="fig-title">整条计算链与其中可以反向求解的位置</span>
+      <span class="fig-sub">实线：固定口径的计算步骤 · 标注点：本次被反解的变量</span>
+    </figcaption>
+    <div class="chart-host" id="chart-method-chain"></div>
+  </figure>
+
+  <div class="expand-wrap">
+    <button type="button" class="expand-btn" id="method-detail-btn" aria-expanded="false" aria-controls="method-detail">看看怎么算</button>
+    <div class="expand-panel" id="method-detail" hidden>
+      <h3>关键口径选择</h3>
+      <div class="table-scroll" data-table="method-assumptions"></div>
+      <h3>本次呈现的读数口径</h3>
+      <ul class="detail-list">
+        <li><b>70.80%</b> 是计入稳态再投资的终值处理（value-driver）下的 base 情景；<b>66.10%</b> 是不额外扣终值再投资的对照口径。两者形成 66.10%–70.80% 的口径区间，对外统一表述为"约 70%"。该区间只属于默认条件，不套用到其他参数组合。</li>
+        <li><b>69.72 美元</b> 只是基准经营路径的回代值，不是目标价，也不是合理价值。</li>
+        <li><b>17 年</b> 是整数年约束下的最近档位，对应回代每股 174.25 美元、偏差 1.9%，不是精确等值根</li>
+        <li><b>263,487 百万美元</b> 是 base 情景 2036E 收入；<b>323,106 百万美元</b> 属于十年恒定增速路径，那条路径的终值存在台阶。</li>
+      </ul>
+      <h3>已知限制</h3>
+      <ul class="detail-list">
+        <li>FY2026E GAAP 经营利润是推导值，公司未披露；下半年股票薪酬桥接率按上半年外推是简化。</li>
+        <li>终值 ROIIC 12% 是研究假设，略高于资本成本；Palantir 历史再投资极小，无法从历史校准该参数。</li>
+        <li>未逐年建模超额回报消退，因此条件化预测期不能解释为竞争壁垒的持续期。</li>
+        <li>未拆分政府与商业分别建模：分部贡献口径不含研发、管理与股票薪酬，强行拆分等于编造未披露细项。</li>
+        <li>Class B / Class F 用 Class A 价格计价是研究口径；既有股份奖励的库存股法稀释是近似，不是逐授予批次估值。</li>
+        <li>10 年显式期长度是研究判断；同时给出 7–30 年的等值预测期区间，不把 10 年当作唯一答案。</li>
+      </ul>
+      <h3>来源</h3>
+      <div class="table-scroll" data-table="method-sources"></div>
+      <p class="detail-note">本页所有数字由同一份模型计算结果派生；图、表、正文读数和可访问文本来自同一份数据记录。交互只切换已有的完整情景，不生成未经计算的组合。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== 收束 ============================== -->
+<section class="chapter chapter-close" id="close" data-win="close" aria-labelledby="close-h2">
+  <div class="chapter-head">
+    <p class="chapter-kicker"><span class="ch-no">10</span> 收束</p>
+    <h2 id="close-h2">支撑这个价格的经营条件</h2>
+    <p class="chapter-dek">主路径的完整条件，以及它对公司现有经营表现意味着什么。</p>
+  </div>
+  <div id="scenario-comparison"></div>
+</section>
+
+</main>
+
+<aside class="dash-rail" id="dash-rail" aria-label="当前章节摘要">
+  <div class="dash-inner">
+    <p class="dash-kicker">当前章节</p>
+    <p class="dash-chapter" id="dash-chapter">价格起点</p>
+    <p class="dash-claim" id="dash-claim">从价格出发，先理解我们在算什么</p>
+    <div class="dash-block">
+      <p class="dash-label">当前比较</p>
+      <p class="dash-mode" id="dash-mode">—</p>
+      <p class="dash-fixed" id="dash-fixed">—</p>
+    </div>
+    <div class="dash-block">
+      <p class="dash-label">当前结果</p>
+      <dl class="dash-result" id="dash-result"></dl>
+    </div>
+    <button type="button" class="dash-action" id="dash-drill">看看怎么算</button>
+    <button type="button" class="dash-action ghost" id="dash-reset">恢复本章初始状态</button>
+  </div>
+</aside>
+</div>
+
+<div class="mobile-context" id="mobile-context">
+  <p class="mc-chapter" id="mc-chapter">价格起点</p>
+  <p class="mc-result" id="mc-result">—</p>
+</div>
+
+<footer class="report-foot">
+  <div class="foot-inner">
+    <p><b>Palantir 反向 DCF 交互报告</b> · 估值日 2026-09-18 · 单位：百万美元（每股与股份数另注）</p>
+    <p>这是一份条件化测算：它回答"当前价格对应怎样的经营条件"，不给出目标价，不预测价格，也不构成投资建议。所有等值路径都是同一价格的不同实现方式；现实可行性判断与数学匹配分开陈述。</p>
+  </div>
+</footer>
+
+<noscript>
+  <div class="noscript-note">
+    <h2>主路径摘要（未启用脚本时）</h2>
+    <p>2026-09-18 收盘价 177.64 美元，全稀释股数 2,581.171 百万股，目标经营价值 449,661.9 百万美元。在终点利润率 45%、现金税率 23%、资本成本 11.86%、10 年显式期等固定条件下，base 情景要求 2027–2029 年收入增速约 70%（等值解 70.80%，终值口径区间 66.10%–70.80%），2036E 收入 263,487 百万美元，回代每股 177.64 美元。基准经营路径回代每股 69.72 美元。45% 增速对应 17 年条件化预测期（最近整数档位，回代 174.25 美元）。交互比较需要启用 JavaScript。</p>
+  </div>
+</noscript>
+
+<script src="data/report-data.calibration.js"></script>
+<script src="js/data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/state.js"></script>
+<script src="js/table.js"></script>
+<script src="js/charts/price.js"></script>
+<script src="js/charts/path.js"></script>
+<script src="js/charts/margin.js"></script>
+<script src="js/charts/time.js"></script>
+<script src="js/charts/cashflow.js"></script>
+<script src="js/charts/cost.js"></script>
+<script src="js/charts/ownership.js"></script>
+<script src="js/charts/evidence.js"></script>
+<script src="js/charts/method.js"></script>
+<script src="js/dash.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

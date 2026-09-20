@@ -1,0 +1,37 @@
+{
+  "description": "输入快照与出处定位。前端所有读数最终可追到这些文件与字段。",
+  "inputs": [
+    {
+      "path": "runs/model/result_core.json",
+      "sha256": "fbc5231f41b36de48efe55f02c3736d8b1ecfbd2e95d42a872939758f7d3db04",
+      "role": "模型结果：桥、基准路径、等值路径、逐年现金流、敏感性、终值口径"
+    },
+    {
+      "path": "runs/model/pltr_inputs.json",
+      "sha256": "3b9bb4a30171dee7951ca362964466ac0df789deb5b8d006c0bb09ab599253dc",
+      "role": "模型输入：市场事实、历史、假设、来源"
+    },
+    {
+      "path": "runs/model/linkage_check.json",
+      "sha256": "984b6c784818a0ca39136694053d2026c6f293a1bfec32e2d789c57477a7490b",
+      "role": "联动检查：固定路径口径的前后实验"
+    },
+    {
+      "path": "runs/研究报告_Palantir反向DCF_2026-09-18.md",
+      "sha256": "c8c4b3b6db988f540127a9a58f870808850f531c9156aa761471df6888e4b8a6",
+      "role": "研究报告：呈现文字、证据与口径说明"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/report-data.calibration.json",
+      "role": "页面唯一数据入口"
+    },
+    {
+      "path": "data/report-data.calibration.js",
+      "role": "同一数据的 JS 包装，便于 file:// 打开"
+    }
+  ],
+  "displayContract": "FRONTEND_DATA_CALIBRATION.md",
+  "calibrationHash": "a400819eb9e51d20c2931ff9bb7479cc5c45dbf3b125f7ee746753d86925ae8b"
+}
