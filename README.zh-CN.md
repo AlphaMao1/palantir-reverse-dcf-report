@@ -30,4 +30,4 @@ python -m http.server 8000 --bind 127.0.0.1
 
 ---
 
-Part of [investment-ai-lab](https://github.com/AlphaMao1/investment-ai-lab/blob/main/README.zh-CN.md) · Released under the [MIT License](LICENSE).
+配套反向估值模块见 [investment-ai-lab/modules/reverse-valuation](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/reverse-valuation) · 更多项目见 [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](LICENSE)。

@@ -26,4 +26,4 @@ Open `http://127.0.0.1:8000/` in your browser.
 
 ---
 
-Companion exhibit to [investment-ai-lab/modules/reverse-valuation](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/reverse-valuation) · Released under the [MIT License](LICENSE). *For educational and analytical purposes only; not investment advice.*
+Companion exhibit to [investment-ai-lab/modules/reverse-valuation](https://github.com/AlphaMao1/investment-ai-lab/tree/main/modules/reverse-valuation) · More projects at [github.com/AlphaMao1](https://github.com/AlphaMao1) · [MIT License](LICENSE). *For educational and analytical purposes only; not investment advice.*
